@@ -1,247 +1,33 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080b12">
-<meta name="description" content="BEAMY — votre univers musical personnel.">
-<title>BEAMY — Music for your mood</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b12"><title>BEAMY — Music for your mood</title>
 <style>
-:root{
-  color-scheme:dark;--bg:#080b12;--surface:#101722;--surface2:#151f2d;--surface3:#1b2939;
-  --line:rgba(185,211,239,.10);--text:#f4f8ff;--muted:#91a1b5;--blue:#20b9ed;--blue2:#3978ff;
-  --cyan:#62e1ff;--green:#55e49a;--radius:22px;--shadow:0 24px 70px #0007
-}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 68% -12%,#15365a 0,transparent 38%),radial-gradient(ellipse at 0% 70%,#102139 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-button,input{font:inherit}button{color:inherit;cursor:pointer;border:0}
-button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-.app{min-height:100vh;height:100vh;min-width:320px;padding:14px;display:grid;grid-template-rows:66px minmax(0,1fr) 98px;gap:12px}
-.topbar{display:flex;align-items:center;gap:22px;padding:0 10px}
-.brand{width:160px;height:52px;display:flex;align-items:center;flex-shrink:0;overflow:hidden}
-.brand img{width:158px;max-height:48px;object-fit:contain;object-position:left center;display:block}
-.search{height:46px;max-width:680px;flex:1;display:flex;align-items:center;gap:12px;padding:0 17px;border:1px solid var(--line);border-radius:16px;background:#111b29cc;box-shadow:inset 0 1px #ffffff08}
-.search .glass{font-size:22px;color:#8da7c3}.search input{width:100%;border:0;outline:0;background:transparent;color:var(--text);font-size:14px}.search input::placeholder{color:#8292a7}
-.topright{margin-left:auto;display:flex;align-items:center;gap:10px}
-.iconbtn{height:42px;width:42px;border-radius:14px;background:#172333;border:1px solid var(--line);font-size:18px;display:grid;place-items:center;transition:.2s}
-.iconbtn:hover,.softbtn:hover{background:#24364b;transform:translateY(-1px)}
-.profile{height:40px;width:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,#29c5ed,#3566ef);box-shadow:0 6px 20px #159fe955}
-.layout{display:grid;grid-template-columns:250px minmax(0,1fr) 286px;gap:12px;min-height:0}
-.panel{min-height:0;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(160deg,#121b28f2,#0e1520f5);box-shadow:0 12px 40px #0002;overflow:hidden}
-.sidebar{padding:20px 15px;display:flex;flex-direction:column}
-.side-title{display:flex;align-items:center;justify-content:space-between;margin:0 3px 20px}
-.side-title h2,.right h2{font-size:15px;letter-spacing:.02em;margin:0}
-.mini-label{font-size:10px;letter-spacing:.16em;color:#71849b;font-weight:800;text-transform:uppercase}
-.nav{display:grid;gap:5px;margin-bottom:25px}
-.nav button{display:flex;align-items:center;gap:13px;text-align:left;background:transparent;color:#a8b7c9;padding:11px 12px;border-radius:12px;font-size:14px;transition:.18s}
-.nav button span:first-child{width:20px;text-align:center;font-size:17px}
-.nav button:hover,.nav button.active{background:#1b2b3d;color:#fff}
-.nav button.active{box-shadow:inset 3px 0 var(--blue)}
-.playlist-head{display:flex;align-items:center;justify-content:space-between;margin:4px 3px 10px}
-.playlist-head span{font-size:12px;color:#91a1b5;font-weight:700}
-.playlist-list{display:grid;gap:5px}
-.playlist-list button{display:flex;align-items:center;gap:10px;text-align:left;background:transparent;color:#aab8c9;padding:8px;border-radius:11px;font-size:13px}
-.playlist-list button:hover{background:#192637;color:white}
-.playlist-art{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#136e9e,#343c88);font-size:15px}
-.sidebar-foot{margin-top:auto;border-top:1px solid var(--line);padding:15px 4px 2px;color:#778ba2;font-size:11px;line-height:1.6}
-.main{overflow:auto;padding:22px 24px 28px;scrollbar-width:thin;scrollbar-color:#31465f transparent}
-.welcome{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
-.welcome .mini-label{margin-bottom:5px}.welcome h1{font-size:22px;letter-spacing:-.6px;margin:0}.welcome p{color:var(--muted);font-size:13px;margin:4px 0 0}
-.hero{position:relative;isolation:isolate;min-height:270px;border:1px solid #6ccdf02a;border-radius:22px;overflow:hidden;padding:28px 30px;display:flex;align-items:flex-end;background:radial-gradient(circle at 75% 15%,#32c9ee 0,#2473b5 19%,transparent 48%),linear-gradient(112deg,#112c4b 0%,#10223c 50%,#11192b 100%);box-shadow:var(--shadow)}
-.hero:before{content:"";position:absolute;z-index:-1;width:380px;height:380px;right:5%;top:-160px;border-radius:50%;border:1px solid #ffffff22;box-shadow:0 0 0 28px #ffffff08,0 0 0 65px #ffffff06,0 0 90px #36c7f255}
-.hero:after{content:"♫";position:absolute;z-index:-1;right:12%;top:-42px;font-size:290px;line-height:1;color:#ffffff12;transform:rotate(12deg)}
-.hero-copy{max-width:520px;z-index:1}.hero-tag{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #c6f4ff30;background:#ffffff12;border-radius:30px;font-size:10px;letter-spacing:.13em;font-weight:800;color:#d9f7ff}
-.hero h2{font-size:clamp(34px,4vw,54px);line-height:1.02;letter-spacing:-2px;margin:15px 0 10px}.hero p{margin:0;color:#d0e0ef;font-size:14px}
-.hero-actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
-.primary-btn,.softbtn{border-radius:13px;padding:11px 16px;font-weight:750;font-size:13px;transition:.2s}
-.primary-btn{background:linear-gradient(110deg,#5ce2f5,#48a9ff);color:#071522;box-shadow:0 8px 24px #2db9ef40}
-.primary-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px #2db9ef55}
-.softbtn{background:#ffffff14;border:1px solid #ffffff24;color:#f1f8ff}
-.section{margin-top:27px}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:13px}
-.section-head h2{font-size:18px;letter-spacing:-.4px;margin:0}.section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}
-.section-head .seeall{font-size:12px;color:#7ddfff;background:transparent;padding:5px}
-.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
-.quick-card{display:flex;align-items:center;gap:12px;min-width:0;padding:10px;border:1px solid var(--line);border-radius:15px;background:#172333a8;cursor:pointer;transition:.2s;text-align:left}
-.quick-card:hover{background:#20334a;transform:translateY(-2px)}
-.quick-art{width:54px;height:54px;flex-shrink:0;border-radius:11px;display:grid;place-items:center;font-size:23px;background:linear-gradient(135deg,#0d83a9,#3443a0)}
-.quick-card b,.quick-card small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.quick-card b{font-size:13px}.quick-card small{color:var(--muted);font-size:11px;margin-top:3px}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-.album{min-width:0;padding:11px;border:1px solid transparent;border-radius:16px;background:#131e2c;cursor:pointer;transition:.2s}
-.album:hover{background:#1a2a3d;border-color:#ffffff12;transform:translateY(-3px)}
-.albumart{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;font-size:42px;margin-bottom:11px;position:relative;overflow:hidden;background:linear-gradient(145deg,#126c9d,#254e91 55%,#111b36)}
-.albumart:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff22,transparent 50%,#0003)}
-.album b,.album span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.album b{font-size:13px}.album span{font-size:11px;color:var(--muted);margin-top:4px}
-.empty{padding:28px 16px;text-align:center;border:1px dashed #3a4d64;border-radius:16px;color:#9aabc0;line-height:1.7;font-size:13px;background:#101a27}
-.empty .empty-icon{font-size:30px;margin-bottom:7px}
-.right{padding:19px 16px;overflow:auto;scrollbar-width:thin;scrollbar-color:#31465f transparent}
-.right h2{margin-bottom:15px}
-.feature-art{height:205px;border-radius:17px;position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 65% 25%,#42d7ef,#1765a6 38%,#142b59 72%);box-shadow:0 12px 30px #0005}
-.feature-art:before{content:"♫";font-size:100px;color:#ffffffb8;text-shadow:0 8px 28px #05223e88}
-.feature-art:after{content:"BEAMY";position:absolute;bottom:13px;left:15px;font-size:17px;font-weight:900;letter-spacing:4px;color:#ffffffc9}
-.right h3{font-size:17px;margin:15px 0 3px}.right .artist{font-size:12px;color:var(--muted);margin:0}
-.now-playing{display:flex;align-items:center;justify-content:space-between;margin-top:17px;padding:12px;border-radius:13px;background:#172638}
-.now-playing span{font-size:11px;color:#9fb1c6}.pulse{width:25px;height:25px;border-radius:50%;background:#1f9dcc25;color:#64dcf5;display:grid;place-items:center}
-.lyrics{margin-top:13px;border-radius:14px;padding:15px;background:linear-gradient(145deg,#142f55,#15213a);min-height:116px}
-.lyrics b{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9fc8ee;display:block;margin-bottom:11px}
-.lyrics span{font-size:15px;font-weight:700;line-height:1.5;color:#e3f2ff}
-.tip{font-size:11px;color:#7489a2;line-height:1.6;margin-top:17px}
-.player{display:grid;grid-template-columns:minmax(180px,1fr) minmax(260px,1.35fr) minmax(170px,1fr);align-items:center;gap:18px;padding:12px 19px;border:1px solid var(--line);border-radius:20px;background:#0d141fee;box-shadow:0 -8px 35px #0003;backdrop-filter:blur(18px)}
-.now{display:flex;align-items:center;gap:12px;min-width:0}.cover{width:54px;height:54px;flex-shrink:0;border-radius:12px;background:linear-gradient(135deg,#168eb9,#343d91);display:grid;place-items:center;font-size:23px}
-.now-info{min-width:0}.now b,.now span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.now b{font-size:13px}.now span{font-size:11px;color:var(--muted);margin-top:3px}
-.heart{background:transparent;color:#8092a8;font-size:18px;padding:7px}.heart.active{color:#ff7198}
-.controls{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}
-.control-row{display:flex;align-items:center;justify-content:center;gap:18px}.control{background:transparent;color:#a9bacd;font-size:17px;padding:4px;transition:.15s}.control:hover{color:white;transform:scale(1.08)}.control.active{color:var(--green)}
-.control.primary{height:38px;width:38px;border-radius:50%;background:#f3f8ff;color:#0b1520;font-size:16px;box-shadow:0 4px 15px #fff2}
-.progress{width:100%;display:flex;align-items:center;gap:9px;color:#8fa1b5;font-size:10px;font-variant-numeric:tabular-nums}
-input[type=range]{accent-color:#5bd9f4;cursor:pointer}.progress input{flex:1;min-width:30px;height:4px}
-.extras{display:flex;align-items:center;justify-content:flex-end;gap:12px;color:#91a4ba}.extras input{width:85px;height:4px}.extras button{font-size:16px}
-.fileinput{display:none}.mobile-nav{display:none}
-@media(max-width:1120px){.layout{grid-template-columns:220px minmax(0,1fr)}.right{display:none}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:760px){
- body{overflow:auto}.app{height:auto;min-height:100vh;grid-template-rows:56px minmax(65vh,1fr) auto;padding:8px;gap:9px}
- .topbar{gap:9px;padding:0 3px}.brand{width:105px;height:43px}.brand img{width:105px}.search{height:41px;padding:0 11px;border-radius:13px}.search input{font-size:12px}.topright{gap:5px}.topright .iconbtn:first-child{display:none}.profile{height:34px;width:34px;font-size:12px}
- .layout{display:block;min-height:0}.sidebar{display:none}.main{padding:15px 13px}.welcome{margin-bottom:13px}.welcome h1{font-size:19px}
- .hero{min-height:235px;padding:20px 18px}.hero h2{font-size:37px}.hero:after{right:-2%;font-size:210px}
- .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-card{gap:8px;padding:8px}.quick-art{width:43px;height:43px;font-size:19px}
- .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.album{padding:8px}
- .player{position:sticky;bottom:7px;grid-template-columns:minmax(0,1fr) auto;padding:9px 10px;gap:8px;border-radius:16px}
- .now .cover{width:42px;height:42px}.now b{font-size:11px}.now span{font-size:10px}.heart{font-size:15px;padding:4px}
- .controls{grid-column:2;grid-row:1;gap:3px}.control-row{gap:10px}.control{font-size:14px}.control.primary{width:34px;height:34px}
- .progress{gap:5px;font-size:9px}.extras{display:none}.mobile-nav{display:flex;justify-content:space-around;padding:9px 0 2px;color:#8498ae;font-size:11px}
-}
-@media(max-width:390px){.brand{width:82px}.brand img{width:82px}.topbar{gap:6px}.topright .profile{display:none}.hero h2{font-size:32px}.quick-grid{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<div class="app">
-<header class="topbar">
-  <div class="brand"><img src="beamy-logo.webp" alt="Logo officiel BEAMY"></div>
-  <label class="search"><span class="glass">⌕</span><input id="search" placeholder="Rechercher un titre, un artiste..." autocomplete="off"><span style="color:#6e829a;font-size:11px">⌘ K</span></label>
-  <div class="topright"><button class="iconbtn" id="addTop" title="Importer">＋</button><button class="iconbtn" title="Notifications">♧</button><div class="profile">B</div></div>
-</header>
-<div class="layout">
-  <aside class="panel sidebar">
-    <div class="side-title"><h2>Explorer</h2><span class="mini-label">BEAMY</span></div>
-    <nav class="nav">
-      <button class="active" data-view="home"><span>⌂</span>Accueil</button>
-      <button data-view="library"><span>▤</span>Ma bibliothèque</button>
-      <button data-view="favorites"><span>♡</span>Mes favoris</button>
-    </nav>
-    <div class="playlist-head"><span>VOTRE ESPACE</span><button class="iconbtn" id="addPlaylist" title="Nouvelle playlist" style="width:30px;height:30px">＋</button></div>
-    <div class="playlist-list" id="playlistList">
-      <button><span class="playlist-art">♫</span>Mes titres</button>
-      <button><span class="playlist-art" style="background:linear-gradient(135deg,#8c3d82,#e07a88)">♥</span>Coups de cœur</button>
-      <button><span class="playlist-art" style="background:linear-gradient(135deg,#b27632,#d9ba5a)">☀</span>Good vibes</button>
-    </div>
-    <div class="sidebar-foot">Votre musique, votre univers.<br>BEAMY — Music for your mood.</div>
-  </aside>
-  <main class="panel main" id="mainPanel">
-    <div class="welcome"><div><div class="mini-label">VOTRE ESPACE MUSICAL</div><h1>Bonjour, bienvenue sur BEAMY.</h1><p>Retrouvez votre musique et laissez-vous porter.</p></div></div>
-    <section class="hero">
-      <div class="hero-copy"><span class="hero-tag">✦ VOTRE UNIVERS MUSICAL</span><h2>La musique.<br>À votre façon.</h2><p>Vos sons préférés, réunis dans un seul espace.</p>
-        <div class="hero-actions"><button class="primary-btn" id="heroPlay">▶ &nbsp; Écouter maintenant</button><button class="softbtn" id="importMain">＋ &nbsp; Importer ma musique</button></div>
-      </div>
-    </section>
-    <section class="section">
-      <div class="section-head"><div><h2>Accès rapide</h2><p>Retrouvez votre musique en un instant.</p></div></div>
-      <div class="quick-grid">
-        <button class="quick-card" id="quickAll"><span class="quick-art">♫</span><span><b>Tous mes titres</b><small id="quickCount">Votre bibliothèque</small></span></button>
-        <button class="quick-card" id="quickFav"><span class="quick-art" style="background:linear-gradient(135deg,#9c477e,#e77b9c)">♥</span><span><b>Mes favoris</b><small>Vos titres préférés</small></span></button>
-        <button class="quick-card" id="quickImport"><span class="quick-art" style="background:linear-gradient(135deg,#236d69,#42bca1)">＋</span><span><b>Ajouter des titres</b><small>Depuis votre appareil</small></span></button>
-      </div>
-    </section>
-    <section class="section">
-      <div class="section-head"><div><h2 id="collectionTitle">Votre bibliothèque</h2><p id="collectionSub">Tous vos titres au même endroit.</p></div><button class="seeall" id="sortBtn">Récents ↓</button></div>
-      <div id="emptyMain" class="empty"><div class="empty-icon">♫</div><b>Votre univers commence ici.</b><br>Importez vos fichiers MP3, WAV, M4A, OGG ou FLAC pour commencer à écouter.<br><br><button class="primary-btn" id="emptyImport">Choisir mes musiques</button></div>
-      <div class="cards" id="cards"></div>
-    </section>
-    <nav class="mobile-nav"><span>⌂ Accueil</span><span>▤ Bibliothèque</span><span>♡ Favoris</span></nav>
-  </main>
-  <aside class="panel right">
-    <h2>EN COURS DE LECTURE</h2>
-    <div class="feature-art" id="featureArt"></div>
-    <h3 id="sideTitle">Votre prochain coup de cœur</h3><p class="artist" id="sideArtist">Importez votre musique pour commencer</p>
-    <div class="now-playing"><span>♫ &nbsp; À l'écoute sur BEAMY</span><div class="pulse">♪</div></div>
-    <div class="lyrics"><b>Aperçu musical</b><span id="lyricText">La musique commence ici…</span></div>
-    <p class="tip">Astuce : ajoutez vos fichiers audio pour créer votre bibliothèque personnelle. Vos fichiers restent sur votre appareil.</p>
-  </aside>
+:root{--bg:#080a0f;--panel:#11151e;--panel2:#171d29;--line:#252c39;--text:#f5f7fb;--muted:#9ba5b5;--blue:#16a9e8;--blue2:#2368d8;--green:#42d66b;--radius:18px}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 48% -15%,#162b4c 0,transparent 45%),var(--bg);color:var(--text);font:15px Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial;overflow:hidden}button,input{font:inherit}button{color:inherit;cursor:pointer;border:0}.app{height:100vh;min-height:620px;padding:12px;display:grid;grid-template-rows:58px 1fr 88px;gap:10px}.top{display:flex;align-items:center;gap:18px;padding:0 12px}.brand{height:48px;width:170px;display:flex;align-items:center;overflow:hidden;flex-shrink:0}.brand img{width:165px;height:48px;object-fit:contain;display:block}.topnav{display:flex;gap:9px}.round{width:42px;height:42px;border-radius:50%;background:#202633;display:grid;place-items:center;font-size:20px}.search{height:48px;max-width:680px;flex:1;background:#1a202b;border:1px solid #293242;border-radius:28px;display:flex;align-items:center;padding:0 18px;gap:12px}.search input{width:100%;background:transparent;border:0;outline:0;color:white;font-size:15px}.search input::placeholder{color:#aab3c1}.topright{margin-left:auto;display:flex;align-items:center;gap:10px}.pill{border:1px solid #30394a;background:#171d28;border-radius:25px;padding:10px 15px;color:#dce4ef}.avatar{height:38px;width:38px;border-radius:50%;background:#1aa8df;color:white;font-weight:800;display:grid;place-items:center}.content{min-height:0;display:grid;grid-template-columns:280px minmax(400px,1fr) 300px;gap:10px}.panel{background:rgba(17,21,30,.94);border:1px solid #202735;border-radius:var(--radius);min-height:0;overflow:hidden}.library{padding:20px 15px;display:flex;flex-direction:column}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.sectionhead h2{font-size:18px;margin:0}.iconbtn{background:#242b38;border-radius:50%;width:36px;height:36px;font-size:22px}.filters{display:flex;gap:7px;margin-bottom:18px}.filter{background:#242b38;border-radius:20px;padding:8px 12px;color:#dce3ed;font-size:13px}.filter.active{background:#e8f7ff;color:#092337;font-weight:700}.libsearch{display:flex;align-items:center;gap:8px;padding:8px 3px;color:var(--muted)}.libsearch input{min-width:0;width:100%;border:0;outline:0;background:transparent;color:white}.tracklist{overflow:auto;display:flex;flex-direction:column;gap:5px;margin-top:8px}.track{display:flex;align-items:center;gap:11px;padding:9px;border-radius:12px;text-align:left;background:transparent;width:100%;min-width:0}.track:hover,.track.active{background:#252d3b}.cover{width:48px;height:48px;flex-shrink:0;border-radius:9px;background:linear-gradient(135deg,#164a86,#18b7d8 55%,#283e7c);display:grid;place-items:center;font-size:21px;overflow:hidden}.trackinfo{min-width:0;flex:1}.trackinfo b,.trackinfo span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trackinfo b{font-size:14px}.trackinfo span{font-size:12px;color:var(--muted);margin-top:4px}.main{overflow:auto;padding:22px 24px}.hero{min-height:245px;border-radius:17px;padding:25px;display:flex;align-items:end;gap:24px;background:linear-gradient(115deg,rgba(8,19,38,.22),rgba(7,12,23,.9)),radial-gradient(circle at 75% 15%,#30b4df 0,#235ba2 30%,#152e57 65%,#101a2b 100%);position:relative;overflow:hidden}.hero:after{content:'♫';position:absolute;right:9%;top:-35px;font-size:250px;line-height:1;color:#ffffff12;transform:rotate(12deg)}.heroart{height:155px;width:155px;flex-shrink:0;border-radius:14px;background:linear-gradient(140deg,#1bb4dc,#2643a2 60%,#111b36);box-shadow:0 14px 35px #0007;display:grid;place-items:center;font-size:65px;z-index:1}.herotxt{z-index:1}.eyebrow{font-size:13px;color:#d3e6f8}.hero h1{font-size:clamp(28px,4vw,48px);line-height:1;margin:8px 0 10px;letter-spacing:-1.5px}.hero p{margin:0;color:#d4deeb}.actions{display:flex;align-items:center;gap:12px;padding:18px 0 20px}.playbig{width:52px;height:52px;border-radius:50%;background:var(--green);color:#06200e;font-size:23px;box-shadow:0 5px 20px #42d66b33}.actionbtn{background:#242c39;border-radius:22px;padding:10px 14px;color:#e3eaf4}.subhead{display:flex;justify-content:space-between;align-items:center;margin:10px 0 12px}.subhead h2{font-size:20px;margin:0}.subhead span{font-size:12px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.album{background:#151b26;border:1px solid #222b39;border-radius:14px;padding:11px;min-width:0;cursor:pointer;transition:.18s}.album:hover{background:#202a39;transform:translateY(-2px)}.albumart{aspect-ratio:1;border-radius:10px;background:linear-gradient(145deg,#126b9e,#243c82 55%,#111827);display:grid;place-items:center;font-size:40px;margin-bottom:10px}.album b,.album span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.album b{font-size:13px}.album span{font-size:12px;color:var(--muted);margin-top:4px}.empty{padding:26px 15px;text-align:center;border:1px dashed #354154;border-radius:14px;color:var(--muted);line-height:1.6}.right{padding:20px 16px;overflow:auto}.right h2{font-size:18px;margin:0 0 15px}.featureart{height:230px;border-radius:15px;background:linear-gradient(145deg,#113e73,#0e9bc6 48%,#172b58);display:grid;place-items:center;font-size:75px;position:relative;overflow:hidden}.featureart:after{content:'BEAMY';position:absolute;bottom:15px;left:15px;font-size:22px;font-weight:900;letter-spacing:4px;color:#ffffffa8}.right h3{margin:17px 0 4px;font-size:22px}.right p{margin:0;color:var(--muted)}.lyrics{background:#142c59;border-radius:14px;padding:16px;margin-top:22px;min-height:140px}.lyrics b{display:block;margin-bottom:14px}.lyrics span{color:#c4ddff;font-size:18px;font-weight:700;line-height:1.5}.player{border:1px solid #202735;border-radius:17px;background:#090c12;display:grid;grid-template-columns: minmax(180px,1fr) minmax(280px,1.4fr) minmax(180px,1fr);align-items:center;padding:10px 16px;gap:15px}.now{display:flex;align-items:center;gap:12px;min-width:0}.now .cover{width:54px;height:54px}.now b,.now span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.now b{font-size:14px}.now span{font-size:12px;color:var(--muted);margin-top:4px}.controls{display:flex;flex-direction:column;align-items:center;gap:7px}.controlrow{display:flex;align-items:center;gap:19px}.control{background:transparent;color:#cbd4e1;font-size:19px;padding:3px}.control.primary{width:38px;height:38px;border-radius:50%;background:white;color:#10141c;font-size:18px}.progress{width:100%;display:flex;align-items:center;gap:9px;color:#aab3c1;font-size:11px}.progress input{flex:1;accent-color:#eaf7ff;height:4px;cursor:pointer}.extras{display:flex;justify-content:flex-end;align-items:center;gap:12px;color:#c4cedc}.extras input{width:85px;accent-color:#eaf7ff}.fileinput{display:none}.notice{font-size:12px;color:var(--muted);margin-top:auto;padding:10px 4px 0}.mobilemenu{display:none}
+@media(max-width:1050px){.content{grid-template-columns:235px minmax(350px,1fr)}.right{display:none}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.brand{width:130px}.brand img{width:130px;height:42px}}
+@media(max-width:700px){body{overflow:auto}.app{height:auto;min-height:100vh;grid-template-rows:56px minmax(70vh,1fr) 100px;padding:8px;gap:8px}.top{padding:0 4px;gap:8px}.brand{width:105px}.brand img{width:105px;height:38px}.topnav,.topright .pill{display:none}.search{height:42px;padding:0 12px}.content{display:block;min-height:0}.library{display:none}.main{padding:14px}.hero{min-height:190px;padding:16px;gap:13px}.heroart{width:100px;height:100px;font-size:42px}.hero h1{font-size:28px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.player{position:sticky;bottom:6px;grid-template-columns:1fr 1.4fr;padding:9px;gap:7px}.extras{display:none}.controlrow{gap:12px}.progress{gap:5px}.now .cover{width:42px;height:42px}.now b{font-size:12px}.now span{font-size:11px}}
+</style></head>
+<body><div class="app">
+<header class="top"><div class="brand"><img src="data:image/webp;base64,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" alt="Beamy"></div><div class="topnav"><button class="round" title="Accueil">⌂</button></div><label class="search"><span>⌕</span><input id="search" placeholder="Que souhaitez-vous écouter ou regarder ?" autocomplete="off"><span>⌘</span></label><div class="topright"><button class="pill" id="addTop">＋ Ajouter des titres</button><button class="round" title="Notifications">♧</button><div class="avatar">B</div></div></header>
+<div class="content">
+<aside class="panel library"><div class="sectionhead"><h2>Bibliothèque</h2><button class="iconbtn" id="addBtn" title="Importer des musiques">＋</button></div><div class="filters"><button class="filter active">Playlists</button><button class="filter">Albums</button><button class="filter">Artistes</button></div><div class="libsearch">⌕ <input id="libSearch" placeholder="Rechercher dans la bibliothèque"></div><div class="sectionhead" style="margin:8px 2px 4px"><span style="color:var(--muted);font-size:13px">Vos titres</span><span style="color:var(--muted)">☷</span></div><div class="tracklist" id="tracklist"><div class="empty">Ta bibliothèque est prête.<br>Importe tes fichiers MP3 pour commencer.</div></div><div class="notice">Les fichiers restent sur ton appareil.</div></aside>
+<main class="panel main"><section class="hero"><div class="heroart">♫</div><div class="herotxt"><div class="eyebrow">VOTRE UNIVERS MUSICAL</div><h1>La musique,<br>à votre façon.</h1><p>Découvrez. Écoutez. Ressentez.</p></div></section><div class="actions"><button class="playbig" id="heroPlay" title="Lecture">▶</button><button class="actionbtn" id="importMain">＋ Importer ma musique</button><button class="actionbtn" id="clearBtn">Réinitialiser la file</button></div><div class="subhead"><h2>Votre bibliothèque</h2><span id="count">0 titre</span></div><div id="emptyMain" class="empty">Bienvenue sur BEAMY.<br>Ajoute des fichiers audio MP3, WAV, M4A ou OGG depuis ton ordinateur.<br><br><button class="actionbtn" id="emptyImport">Choisir mes musiques</button></div><div class="cards" id="cards"></div></main>
+<aside class="panel right"><h2>À l'écoute sur BEAMY</h2><div class="featureart">♫</div><h3 id="sideTitle">Votre prochain coup de cœur</h3><p id="sideArtist">Importez votre musique pour commencer</p><div class="lyrics"><b>Aperçu des paroles</b><span id="lyricText">La musique commence ici…</span></div><p style="font-size:12px;line-height:1.5;margin-top:18px">BEAMY — votre espace d'écoute personnel.</p></aside>
 </div>
-<footer class="player">
-  <div class="now"><div class="cover" id="nowCover">♫</div><div class="now-info"><b id="nowTitle">Aucun titre sélectionné</b><span id="nowArtist">Votre bibliothèque vous attend</span></div><button class="heart" id="favoriteBtn" title="Ajouter aux favoris">♡</button></div>
-  <div class="controls"><div class="control-row"><button class="control" id="shuffle" title="Lecture aléatoire">⤨</button><button class="control" id="prev" title="Précédent">|◀</button><button class="control primary" id="play" title="Lecture">▶</button><button class="control" id="next" title="Suivant">▶|</button><button class="control" id="repeat" title="Répéter">↻</button></div><div class="progress"><span id="currentTime">0:00</span><input type="range" id="seek" min="0" max="100" value="0" aria-label="Position de lecture"><span id="duration">0:00</span></div></div>
-  <div class="extras"><button class="control" id="mute" title="Muet">◖))</button><input id="volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume"><span style="font-size:11px">HD AUDIO</span></div>
-</footer>
+<footer class="player"><div class="now"><div class="cover" id="nowCover">♫</div><div style="min-width:0"><b id="nowTitle">Aucun titre sélectionné</b><span id="nowArtist">Importez vos fichiers audio</span></div></div><div class="controls"><div class="controlrow"><button class="control" id="shuffle" title="Aléatoire">⤨</button><button class="control" id="prev" title="Précédent">◀|</button><button class="control primary" id="play" title="Lecture">▶</button><button class="control" id="next" title="Suivant">|▶</button><button class="control" id="repeat" title="Répéter">↻</button></div><div class="progress"><span id="currentTime">0:00</span><input type="range" id="seek" min="0" max="100" value="0"><span id="duration">0:00</span></div></div><div class="extras"><span>◖))</span><input id="volume" type="range" min="0" max="1" step="0.01" value="0.8"><button class="control" id="mute" title="Muet">◖</button></div></footer>
 <input class="fileinput" id="files" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac" multiple>
-</div>
-<audio id="audio"></audio>
+</div><audio id="audio"></audio>
 <script>
-const $=id=>document.getElementById(id),audio=$('audio');
-let tracks=[],current=-1,urls=[],shuffle=false,repeat=false,sortNewest=true,view='home',favorites=new Set();
-const palettes=['linear-gradient(145deg,#126c9d,#254e91 55%,#111b36)','linear-gradient(145deg,#8d3e80,#df7891)','linear-gradient(145deg,#b27632,#e0bd64)','linear-gradient(145deg,#176c62,#43bca1)','linear-gradient(145deg,#4b4c9d,#9c73d8)','linear-gradient(145deg,#9a4f36,#e58d55)'];
-const fmt=s=>{if(!Number.isFinite(s))return'0:00';return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')};
+const $=id=>document.getElementById(id);const audio=$('audio');let tracks=[],current=-1,urls=[],shuffle=false,repeat=false;
+const fmt=s=>{if(!Number.isFinite(s))return'0:00';let m=Math.floor(s/60),sec=Math.floor(s%60);return m+':'+String(sec).padStart(2,'0')};
+function importFiles(files){[...files].filter(f=>f.type.startsWith('audio/')||/\.(mp3|wav|m4a|ogg|flac)$/i.test(f.name)).forEach(f=>{let url=URL.createObjectURL(f);urls.push(url);let name=f.name.replace(/\.[^.]+$/,'');tracks.push({name,artist:'Fichier local',url,file:f})});render();if(current<0&&tracks.length)select(0,false)}
+function render(){let q=($('search').value||$('libSearch').value).toLowerCase();let shown=tracks.map((t,i)=>({...t,i})).filter(t=>(t.name+' '+t.artist).toLowerCase().includes(q));$('tracklist').innerHTML=shown.length?shown.map(t=>`<button class="track ${t.i===current?'active':''}" data-i="${t.i}"><div class="cover">♫</div><div class="trackinfo"><b>${esc(t.name)}</b><span>${t.artist}</span></div><span style="color:var(--muted)">♪</span></button>`).join(''):'<div class="empty">Aucun titre trouvé.</div>';$('cards').innerHTML=shown.map(t=>`<div class="album" data-i="${t.i}"><div class="albumart">♫</div><b>${esc(t.name)}</b><span>Fichier local</span></div>`).join('');$('count').textContent=tracks.length+' titre'+(tracks.length>1?'s':'');$('emptyMain').style.display=tracks.length?'none':'block';document.querySelectorAll('[data-i]').forEach(el=>el.addEventListener('click',()=>select(+el.dataset.i,true)))}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function importFiles(files){
- [...files].filter(f=>f.type.startsWith('audio/')||/\.(mp3|wav|m4a|ogg|flac)$/i.test(f.name)).forEach(f=>{
-  const url=URL.createObjectURL(f);urls.push(url);tracks.push({name:f.name.replace(/\.[^.]+$/,''),artist:'Fichier local',url,file:f,added:Date.now(),id:Math.random().toString(36).slice(2)});
- });
- render();if(current<0&&tracks.length)select(0,false);
-}
-function visibleTracks(){
- let list=tracks.map((t,i)=>({...t,i}));
- const q=$('search').value.trim().toLowerCase();
- if(q)list=list.filter(t=>(t.name+' '+t.artist).toLowerCase().includes(q));
- if(view==='favorites')list=list.filter(t=>favorites.has(t.id));
- if(sortNewest)list.sort((a,b)=>b.added-a.added);
- return list;
-}
-function render(){
- const list=visibleTracks();
- $('cards').innerHTML=list.map(t=>`<article class="album" data-i="${t.i}" tabindex="0" role="button" aria-label="Lire ${esc(t.name)}"><div class="albumart" style="background:${palettes[t.i%palettes.length]}">${t.i%3===0?'♫':t.i%3===1?'♪':'♬'}</div><b>${esc(t.name)}</b><span>${esc(t.artist)}${favorites.has(t.id)?' · ♥':''}</span></article>`).join('');
- $('tracklist')?.replaceChildren();
- $('count') && ($('count').textContent=tracks.length+' titre'+(tracks.length>1?'s':''));
- $('quickCount').textContent=tracks.length+' titre'+(tracks.length>1?'s':'');
- $('emptyMain').style.display=list.length?'none':'block';
- if(!list.length){$('emptyMain').innerHTML=tracks.length&&view==='favorites'?'<div class="empty-icon">♡</div><b>Pas encore de favoris.</b><br>Ajoutez un titre à vos coups de cœur avec le cœur du lecteur.':'<div class="empty-icon">♫</div><b>Votre univers commence ici.</b><br>Importez vos fichiers MP3, WAV, M4A, OGG ou FLAC pour commencer à écouter.<br><br><button class="primary-btn" id="emptyImport">Choisir mes musiques</button>';$('emptyImport')?.addEventListener('click',()=>$('files').click())}
- document.querySelectorAll('.album[data-i]').forEach(el=>{el.addEventListener('click',()=>select(+el.dataset.i,true));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(+el.dataset.i,true)}})});
- $('collectionTitle').textContent=view==='favorites'?'Mes favoris':view==='library'?'Ma bibliothèque':'Votre bibliothèque';
- $('collectionSub').textContent=view==='favorites'?'Les titres que vous avez aimés.':'Tous vos titres au même endroit.';
-}
-function select(i,autoplay=true){
- if(i<0||i>=tracks.length)return;current=i;audio.src=tracks[i].url;updateInfo();render();
- if(autoplay)audio.play().catch(()=>{});updatePlay();
-}
-function updateInfo(){
- const t=tracks[current];if(!t)return;
- $('nowTitle').textContent=t.name;$('nowArtist').textContent=t.artist;$('sideTitle').textContent=t.name;$('sideArtist').textContent=t.artist;
- $('lyricText').textContent='Les paroles ne sont pas disponibles pour ce fichier.';
- $('nowCover').textContent='♫';$('nowCover').style.background=palettes[current%palettes.length];
- $('featureArt').style.background=palettes[current%palettes.length];
- $('favoriteBtn').textContent=favorites.has(t.id)?'♥':'♡';$('favoriteBtn').classList.toggle('active',favorites.has(t.id));
-}
-function updatePlay(){const playing=!audio.paused;$('play').textContent=playing?'Ⅱ':'▶';$('heroPlay').textContent=playing?'Ⅱ  Mettre en pause':'▶  Écouter maintenant'}
+function select(i,autoplay=true){if(i<0||i>=tracks.length)return;current=i;audio.src=tracks[i].url;updateInfo();render();if(autoplay)audio.play().then(updatePlay).catch(updatePlay);else updatePlay()}
+function updateInfo(){let t=tracks[current];if(!t)return;$('nowTitle').textContent=t.name;$('nowArtist').textContent=t.artist;$('sideTitle').textContent=t.name;$('sideArtist').textContent=t.artist;$('lyricText').textContent='Les paroles ne sont pas disponibles pour ce fichier.';$('nowCover').textContent='♫'}
+function updatePlay(){let playing=!audio.paused;$('play').textContent=playing?'Ⅱ':'▶';$('heroPlay').textContent=playing?'Ⅱ':'▶'}
 function toggle(){if(current<0){if(tracks.length)select(0,true);else $('files').click();return}if(audio.paused)audio.play().catch(()=>{});else audio.pause();updatePlay()}
-function next(){if(!tracks.length)return;let n=shuffle?Math.floor(Math.random()*tracks.length):(current+1)%tracks.length;select(n,true)}
-function prev(){if(audio.currentTime>3){audio.currentTime=0;return}if(!tracks.length)return;select((current-1+tracks.length)%tracks.length,true)}
-$('files').addEventListener('change',e=>{importFiles(e.target.files);e.target.value=''});
-['addTop','importMain','emptyImport','quickImport'].forEach(id=>$(id).addEventListener('click',()=>$('files').click()));
-$('play').onclick=toggle;$('heroPlay').onclick=toggle;$('next').onclick=next;$('prev').onclick=prev;
-$('shuffle').onclick=()=>{shuffle=!shuffle;$('shuffle').classList.toggle('active',shuffle)};
-$('repeat').onclick=()=>{repeat=!repeat;audio.loop=repeat;$('repeat').classList.toggle('active',repeat)};
-$('favoriteBtn').onclick=()=>{if(current<0)return;const id=tracks[current].id;favorites.has(id)?favorites.delete(id):favorites.add(id);updateInfo();render()};
-$('clearBtn')?.addEventListener('click',()=>{audio.pause();audio.removeAttribute('src');tracks=[];current=-1;urls.forEach(URL.revokeObjectURL);urls=[];favorites.clear();$('nowTitle').textContent='Aucun titre sélectionné';$('nowArtist').textContent='Votre bibliothèque vous attend';$('sideTitle').textContent='Votre prochain coup de cœur';$('sideArtist').textContent='Importez votre musique pour commencer';render();updatePlay()});
-$('volume').oninput=e=>audio.volume=e.target.value;
-$('mute').onclick=()=>{audio.muted=!audio.muted;$('mute').style.color=audio.muted?'var(--green)':''};
-$('seek').oninput=e=>{if(Number.isFinite(audio.duration))audio.currentTime=audio.duration*e.target.value/100};
-audio.ontimeupdate=()=>{if(Number.isFinite(audio.duration)){$('seek').value=audio.currentTime/audio.duration*100;$('currentTime').textContent=fmt(audio.currentTime);$('duration').textContent=fmt(audio.duration)}};
-audio.onended=()=>{if(!repeat)next()};audio.onplay=updatePlay;audio.onpause=updatePlay;
-$('search').oninput=render;
-$('sortBtn').onclick=()=>{sortNewest=!sortNewest;$('sortBtn').textContent=sortNewest?'Récents ↓':'Anciens ↑';render()};
-function setView(v){view=v;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));render()}
-document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>setView(b.dataset.view));
-$('quickAll').onclick=()=>setView('library');$('quickFav').onclick=()=>setView('favorites');
-$('addPlaylist').onclick=()=>{const name=prompt('Nom de votre playlist :');if(!name||!name.trim())return;const b=document.createElement('button'),art=document.createElement('span');art.className='playlist-art';art.textContent='♫';b.append(art,document.createTextNode(name.trim()));$('playlistList').append(b)};
-document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('search').focus()}if(e.code==='Space'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();toggle()}});
-audio.volume=.8;render();
-</script>
-</body>
-</html>
+function next(){if(!tracks.length)return;let n=shuffle?Math.floor(Math.random()*tracks.length):(current+1)%tracks.length;select(n,true)}function prev(){if(audio.currentTime>3){audio.currentTime=0;return}if(!tracks.length)return;select((current-1+tracks.length)%tracks.length,true)}
+$('files').addEventListener('change',e=>{importFiles(e.target.files);e.target.value=''});['addBtn','addTop','importMain','emptyImport'].forEach(id=>$(id).addEventListener('click',()=>$('files').click()));$('play').onclick=toggle;$('heroPlay').onclick=toggle;$('next').onclick=next;$('prev').onclick=prev;$('shuffle').onclick=()=>{shuffle=!shuffle;$('shuffle').style.color=shuffle?'#42d66b':''};$('repeat').onclick=()=>{repeat=!repeat;audio.loop=repeat;$('repeat').style.color=repeat?'#42d66b':''};$('clearBtn').onclick=()=>{audio.pause();audio.removeAttribute('src');tracks=[];current=-1;urls.forEach(URL.revokeObjectURL);urls=[];$('nowTitle').textContent='Aucun titre sélectionné';$('nowArtist').textContent='Importez vos fichiers audio';$('sideTitle').textContent='Votre prochain coup de cœur';$('sideArtist').textContent='Importez votre musique pour commencer';render();updatePlay()};$('volume').oninput=e=>audio.volume=e.target.value;$('mute').onclick=()=>{audio.muted=!audio.muted;$('mute').style.color=audio.muted?'#42d66b':''};$('seek').oninput=e=>{if(Number.isFinite(audio.duration))audio.currentTime=audio.duration*e.target.value/100};audio.ontimeupdate=()=>{if(Number.isFinite(audio.duration)){$('seek').value=audio.currentTime/audio.duration*100;$('currentTime').textContent=fmt(audio.currentTime);$('duration').textContent=fmt(audio.duration)}};audio.onended=()=>{if(!repeat)next()};audio.onplay=updatePlay;audio.onpause=updatePlay;$('search').oninput=()=>{ $('libSearch').value='';render()};$('libSearch').oninput=()=>{$('search').value='';render()};audio.volume=.8;render();
+</script></body></html>
